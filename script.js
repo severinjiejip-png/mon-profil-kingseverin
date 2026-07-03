@@ -1,49 +1,178 @@
 // =============================================
-// 1. MODE SOMBRE / CLAIR
+// 1. GESTION ADMIN / USER
 // =============================================
-const themeToggle = document.getElementById('themeToggle');
-const html = document.documentElement;
-const icon = themeToggle.querySelector('i');
 
-// Vérifier le thème sauvegardé
-const savedTheme = localStorage.getItem('theme') || 'dark';
-html.setAttribute('data-theme', savedTheme);
-updateThemeIcon(savedTheme);
+const ADMIN_PASSWORD = 'kingseverin2026';
+let isAdmin = false;
+let editMode = false;
 
-themeToggle.addEventListener('click', () => {
-    const currentTheme = html.getAttribute('data-theme');
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+// Vérifier si admin déjà connecté (session)
+if (sessionStorage.getItem('adminLoggedIn') === 'true') {
+    isAdmin = true;
+    document.getElementById('adminBar').style.display = 'block';
+    document.getElementById('loginBtn').style.display = 'none';
+}
+
+// =============================================
+// 2. MODAL DE CONNEXION
+// =============================================
+
+function showLoginModal() {
+    document.getElementById('loginModal').style.display = 'flex';
+}
+
+function closeLoginModal() {
+    document.getElementById('loginModal').style.display = 'none';
+}
+
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const password = document.getElementById('adminPassword').value;
     
-    html.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-    updateThemeIcon(newTheme);
-    
-    // Animation du bouton
-    themeToggle.style.transform = 'scale(0.8)';
-    setTimeout(() => {
-        themeToggle.style.transform = 'scale(1)';
-    }, 200);
-    
-    // Mettre à jour la couleur des particules
-    updateParticlesColor(newTheme);
+    if (password === ADMIN_PASSWORD) {
+        isAdmin = true;
+        sessionStorage.setItem('adminLoggedIn', 'true');
+        document.getElementById('adminBar').style.display = 'block';
+        document.getElementById('loginBtn').style.display = 'none';
+        closeLoginModal();
+        alert('✅ Connecté en tant qu\'administrateur !');
+        enableEditMode();
+    } else {
+        alert('❌ Mot de passe incorrect');
+    }
 });
 
-function updateThemeIcon(theme) {
-    if (theme === 'dark') {
-        icon.className = 'fas fa-moon';
+// =============================================
+// 3. MODE ÉDITION
+// =============================================
+
+function enableEditMode() {
+    document.querySelector('.profile-card').classList.add('edit-mode');
+    editMode = true;
+    
+    // Rendre les textes éditables
+    const editableFields = document.querySelectorAll('.editable');
+    editableFields.forEach(field => {
+        field.contentEditable = true;
+        field.classList.add('editing');
+    });
+}
+
+function toggleEditMode() {
+    editMode = !editMode;
+    if (editMode) {
+        enableEditMode();
     } else {
-        icon.className = 'fas fa-sun';
+        document.querySelector('.profile-card').classList.remove('edit-mode');
+        const editableFields = document.querySelectorAll('.editable');
+        editableFields.forEach(field => {
+            field.contentEditable = false;
+            field.classList.remove('editing');
+        });
     }
 }
 
 // =============================================
-// 2. COMPTEUR DE VISITES (CounterAPI - Fonctionne sur tous les téléphones)
+// 4. SAUVEGARDER LES MODIFICATIONS
+// =============================================
+
+function saveChanges() {
+    if (!isAdmin) return;
+    
+    // Récupérer toutes les données
+    const data = {
+        bannerImage: document.getElementById('bannerImage').src,
+        profileImage: document.getElementById('profileImage').src,
+        username: document.getElementById('username').textContent,
+        pseudo: document.getElementById('pseudo').textContent,
+        bio: document.getElementById('bio').textContent,
+        tagline: document.getElementById('tagline').textContent,
+        badgeText: document.getElementById('badgeText').textContent,
+        bannerTitle: document.getElementById('bannerTitle').textContent,
+        bannerSubtitle: document.getElementById('bannerSubtitle').textContent,
+        orangeNumber: document.getElementById('orangeNumber').textContent,
+        mtnNumber: document.getElementById('mtnNumber').textContent,
+        footerText: document.getElementById('footerText').textContent,
+        footerSubtext: document.getElementById('footerSubtext').textContent
+    };
+    
+    // Sauvegarder dans localStorage
+    localStorage.setItem('profileData', JSON.stringify(data));
+    
+    alert('✅ Modifications sauvegardées !');
+}
+
+// =============================================
+// 5. CHARGER LES DONNÉES SAUVEGARDÉES
+// =============================================
+
+function loadSavedData() {
+    const saved = localStorage.getItem('profileData');
+    if (saved) {
+        const data = JSON.parse(saved);
+        
+        document.getElementById('bannerImage').src = data.bannerImage || document.getElementById('bannerImage').src;
+        document.getElementById('profileImage').src = data.profileImage || document.getElementById('profileImage').src;
+        document.getElementById('username').textContent = data.username || document.getElementById('username').textContent;
+        document.getElementById('pseudo').textContent = data.pseudo || document.getElementById('pseudo').textContent;
+        document.getElementById('bio').textContent = data.bio || document.getElementById('bio').textContent;
+        document.getElementById('tagline').textContent = data.tagline || document.getElementById('tagline').textContent;
+        document.getElementById('badgeText').textContent = data.badgeText || document.getElementById('badgeText').textContent;
+        document.getElementById('bannerTitle').textContent = data.bannerTitle || document.getElementById('bannerTitle').textContent;
+        document.getElementById('bannerSubtitle').textContent = data.bannerSubtitle || document.getElementById('bannerSubtitle').textContent;
+        document.getElementById('orangeNumber').textContent = data.orangeNumber || document.getElementById('orangeNumber').textContent;
+        document.getElementById('mtnNumber').textContent = data.mtnNumber || document.getElementById('mtnNumber').textContent;
+        document.getElementById('footerText').textContent = data.footerText || document.getElementById('footerText').textContent;
+        document.getElementById('footerSubtext').textContent = data.footerSubtext || document.getElementById('footerSubtext').textContent;
+    }
+}
+
+// =============================================
+// 6. ÉDITER LES IMAGES (via upload)
+// =============================================
+
+function editField(fieldId) {
+    if (!isAdmin) return;
+    
+    if (fieldId === 'bannerImage' || fieldId === 'profileImage') {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.onchange = function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    document.getElementById(fieldId).src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+        input.click();
+    }
+}
+
+// =============================================
+// 7. DÉCONNEXION
+// =============================================
+
+function logout() {
+    isAdmin = false;
+    editMode = false;
+    sessionStorage.removeItem('adminLoggedIn');
+    document.getElementById('adminBar').style.display = 'none';
+    document.getElementById('loginBtn').style.display = 'flex';
+    document.querySelector('.profile-card').classList.remove('edit-mode');
+    alert('👋 Déconnecté');
+}
+
+// =============================================
+// 8. COMPTEUR DE VISITES (CounterAPI)
 // =============================================
 
 const COUNTER_ID = 'kingseverin-visits';
 const COUNTER_URL = `https://api.counterapi.dev/v1/${COUNTER_ID}`;
 
-// Récupérer le nombre de visites
 async function getVisits() {
     try {
         const response = await fetch(`${COUNTER_URL}/get`);
@@ -53,18 +182,15 @@ async function getVisits() {
         localStorage.setItem('kingseverin_visits', count);
         return count;
     } catch (error) {
-        console.log('❌ Erreur compteur:', error);
-        // Fallback: utiliser le stockage local
+        console.log('❌ Erreur compteur', error);
         const localCount = localStorage.getItem('kingseverin_visits') || 0;
         document.getElementById('visitCount').textContent = localCount;
         return parseInt(localCount);
     }
 }
 
-// Incrémenter le compteur
 async function incrementVisits() {
     try {
-        // Vérifier si déjà incrémenté dans cette session
         if (sessionStorage.getItem('kingseverin_visited')) {
             return getVisits();
         }
@@ -80,8 +206,7 @@ async function incrementVisits() {
         sessionStorage.setItem('kingseverin_visited', 'true');
         return count;
     } catch (error) {
-        console.log('❌ Erreur incrémentation:', error);
-        // Incrémentation locale en cas d'erreur
+        console.log('❌ Erreur incrémentation', error);
         let localCount = parseInt(localStorage.getItem('kingseverin_visits') || 0) + 1;
         localStorage.setItem('kingseverin_visits', localCount);
         document.getElementById('visitCount').textContent = localCount;
@@ -91,7 +216,7 @@ async function incrementVisits() {
 }
 
 // =============================================
-// 3. INITIALISATION AOS (Animations au scroll)
+// 9. INITIALISATION AOS
 // =============================================
 AOS.init({
     once: false,
@@ -101,170 +226,13 @@ AOS.init({
 });
 
 // =============================================
-// 4. PARTICULES
-// =============================================
-let particlesInitialized = false;
-
-function initParticles(color) {
-    if (particlesInitialized) return;
-    if (!document.getElementById('particles-js')) return;
-    
-    particlesJS('particles-js', {
-        particles: {
-            number: { 
-                value: 60, 
-                density: { 
-                    enable: true, 
-                    value_area: 800 
-                } 
-            },
-            color: { value: color || '#6C3CE1' },
-            shape: { type: 'circle' },
-            opacity: { 
-                value: 0.4, 
-                random: true 
-            },
-            size: { 
-                value: 3, 
-                random: true 
-            },
-            line_linked: {
-                enable: true,
-                distance: 150,
-                color: color || '#6C3CE1',
-                opacity: 0.15,
-                width: 1
-            },
-            move: {
-                enable: true,
-                speed: 2,
-                direction: 'none',
-                random: true,
-                straight: false,
-                out_mode: 'out'
-            }
-        },
-        interactivity: {
-            detect_on: 'canvas',
-            events: {
-                onhover: { 
-                    enable: true, 
-                    mode: 'repulse' 
-                },
-                onclick: { 
-                    enable: true, 
-                    mode: 'push' 
-                }
-            }
-        },
-        retina_detect: true
-    });
-    
-    particlesInitialized = true;
-}
-
-function updateParticlesColor(theme) {
-    const color = theme === 'dark' ? '#8a6cff' : '#6C3CE1';
-    if (window.pJSDom && window.pJSDom[0]) {
-        try {
-            window.pJSDom[0].pJS.particles.color.value = color;
-            window.pJSDom[0].pJS.particles.line_linked.color = color;
-        } catch (e) {
-            console.log('⚠️ Impossible de mettre à jour les particules');
-        }
-    }
-}
-
-// =============================================
-// 5. GESTION DES BOUTONS SOCIAUX
-// =============================================
-document.querySelectorAll('.social-btn').forEach(btn => {
-    btn.addEventListener('click', function(e) {
-        const url = this.getAttribute('href');
-        if (url && url !== '#' && url !== 'javascript:void(0)') {
-            // Le lien s'ouvre automatiquement grâce à target="_blank"
-        } else {
-            e.preventDefault();
-            alert('🔗 Lien non configuré');
-        }
-    });
-});
-
-// =============================================
-// 6. ENREGISTRER LE CONTACT (vCard)
-// =============================================
-document.getElementById('contactBtn').addEventListener('click', function() {
-    const vcard = `BEGIN:VCARD
-VERSION:3.0
-FN:MSc. Severin JIEJIP
-N:JIEJIP;Severin;;;
-ORG:KING Severin
-TITLE:Photographe • Vidéaste • Créateur de Contenu • Communicateur
-TEL:+237698303600
-TEL:+237681300360
-EMAIL:severin@kingseverin.com
-URL:https://kingseverin.com
-NOTE:👑 KING Severin - Capturer l'instant, raconter des histoires
-END:VCARD`;
-
-    try {
-        const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = `Severin_JIEJIP.vcf`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(link.href);
-        
-        this.innerHTML = '<i class="fas fa-check"></i> ✅ Contact enregistré !';
-        setTimeout(() => {
-            this.innerHTML = '<i class="fas fa-address-card"></i> Enregistrer le contact';
-        }, 3000);
-    } catch (error) {
-        alert('❌ Erreur lors de l\'enregistrement du contact');
-        console.error(error);
-    }
-});
-
-// =============================================
-// 7. PORTFOLIO BUTTON (Scroll vers la section portfolio)
-// =============================================
-document.getElementById('portfolioBtn').addEventListener('click', function() {
-    const portfolioSection = document.querySelector('.section-portfolio');
-    if (portfolioSection) {
-        portfolioSection.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-        });
-    } else {
-        alert('📂 Portfolio en cours de construction...');
-    }
-});
-
-// =============================================
-// 8. EFFET PARALLAX SUR LE FILIGRANE
-// =============================================
-document.addEventListener('scroll', function() {
-    const watermark = document.getElementById('watermarkLayer');
-    if (watermark) {
-        const scrolled = window.pageYOffset;
-        watermark.style.transform = `translateY(${scrolled * 0.1}px) scale(${1 + scrolled * 0.0001})`;
-    }
-});
-
-// =============================================
-// 9. CHARGEMENT DE LA PAGE
+// 10. CHARGEMENT DE LA PAGE
 // =============================================
 document.addEventListener('DOMContentLoaded', async () => {
-    console.log('👑 KING Severin - Chargement de la page...');
+    // Charger les données sauvegardées
+    loadSavedData();
     
-    // Initialiser les particules
-    const isDark = html.getAttribute('data-theme') === 'dark';
-    const particleColor = isDark ? '#8a6cff' : '#6C3CE1';
-    initParticles(particleColor);
-    
-    // Charger le compteur de visites
+    // Charger le compteur
     await getVisits();
     await incrementVisits();
     
@@ -278,57 +246,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         }, 300);
     }
     
-    console.log('✅ Page chargée avec succès !');
-    console.log('📱 Orange: +237 698 303 600');
-    console.log('📱 MTN: +237 681 300 360');
-    console.log('🌐 Compteur CounterAPI actif');
+    console.log('👑 KING Severin - Page chargée');
+    console.log('🔐 Admin: clique sur le bouton en bas à droite');
 });
 
 // =============================================
-// 10. RÉINITIALISATION PARTICULES AU CHANGEMENT DE THÈME
+// 11. EFFET PARALLAX SUR LA BANNIÈRE
 // =============================================
-const themeObserver = new MutationObserver(() => {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    updateParticlesColor(isDark ? 'dark' : 'light');
+document.addEventListener('scroll', function() {
+    const banner = document.querySelector('.banner-image');
+    if (banner) {
+        const scrolled = window.pageYOffset;
+        banner.style.transform = `scale(${1 + scrolled * 0.0002}) translateY(${scrolled * 0.1}px)`;
+    }
 });
-
-themeObserver.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['data-theme']
-});
-
-// =============================================
-// 11. GESTION DES ERREURS RÉSEAU (Offline)
-// =============================================
-window.addEventListener('offline', () => {
-    console.log('⚠️ Vous êtes hors ligne. Le compteur utilise le cache local.');
-});
-
-window.addEventListener('online', () => {
-    console.log('✅ Retour en ligne. Synchronisation du compteur...');
-    // Rafraîchir le compteur
-    getVisits();
-});
-
-// =============================================
-// 12. EMPÊCHER LE DOUBLE SCROLL SUR MOBILE
-// =============================================
-document.addEventListener('touchmove', function(e) {
-    // Ne pas bloquer le scroll, juste s'assurer que tout fonctionne
-}, { passive: true });
-
-// =============================================
-// 13. CLIC SUR LE QR CODE (Agrandissement)
-// =============================================
-document.querySelector('.qr-code')?.addEventListener('click', function() {
-    this.style.transition = 'all 0.3s ease';
-    this.style.transform = 'scale(2)';
-    setTimeout(() => {
-        this.style.transform = 'scale(1)';
-    }, 600);
-});
-
-console.log('📱 Application KING Severin prête !');
-console.log('🌟 Mode sombre/clair disponible');
-console.log('📊 Compteur de visites actif');
-console.log('🔗 Tous les liens sociaux configurés');
