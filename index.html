@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KING Severin • Créateur de Contenu</title>
+    
+    <!-- Polices Google Premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ===== BOUTON MODE SOMBRE/CLAIR ===== -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Changer le thème">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- ===== FILIGRANE DYNAMIQUE ===== -->
+    <div class="dynamic-watermark" id="dynamicWatermark">
+        <div class="watermark-layer" id="watermarkLayer"></div>
+    </div>
+
+    <!-- ===== PARTICULES ===== -->
+    <div id="particles-js"></div>
+
+    <!-- ===== SECTION 1 : PROFIL ===== -->
+    <section class="section section-profile" data-aos="fade-up">
+        <div class="profile-card">
+
+            <!-- BANNIÈRE -->
+            <div class="banner">
+                <img src="assets/banner.jpeg" alt="Bannière" class="banner-image">
+                <div class="banner-overlay">
+                    <div class="banner-content">
+                        <div class="banner-badge">⭐ CRÉATEUR PREMIUM</div>
+                        <h1 class="banner-title">KING Severin</h1>
+                        <div class="banner-divider"></div>
+                        <p class="banner-subtitle">Photographe • Vidéaste • Créateur de Contenu • Communicateur</p>
+                        <div class="banner-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">5K+</span>
+                                <span class="stat-label">Abonnés</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">200+</span>
+                                <span class="stat-label">Projets</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">4.9★</span>
+                                <span class="stat-label">Notation</span>
+                            </div>
+                        </div>
+                        <div class="banner-tags">
+                            <span class="tag">📸 Photographie</span>
+                            <span class="tag">🎬 Vidéo</span>
+                            <span class="tag">📱 Contenu</span>
+                            <span class="tag">🎙️ Communication</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHOTO DE PROFIL -->
+            <div class="avatar-container" data-aos="zoom-in" data-aos-delay="200">
+                <div class="avatar-ring">
+                    <img src="assets/profile.jpeg" alt="MSc. Severin JIEJIP" class="avatar">
+                    <div class="avatar-status">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOM ET TITRE -->
+            <div class="profile-header" data-aos="fade-up" data-aos-delay="300">
+                <h1 class="username">MSc. Severin JIEJIP</h1>
+                <p class="pseudo">👑 KING Severin</p>
+                <div class="title-divider"></div>
+                <p class="bio">Photographe • Vidéaste • Créateur de Contenu • Communicateur</p>
+                <p class="bio-tagline">"Capturer l'instant, raconter des histoires"</p>
+            </div>
+
+            <!-- CONTACTS TÉLÉPHONE -->
+            <div class="contacts-section" data-aos="fade-up" data-aos-delay="350">
+                <div class="contact-item orange">
+                    <i class="fas fa-phone"></i>
+                    <span>Orange : <strong>+237 698 303 600</strong></span>
+                    <a href="tel:+237698303600" class="contact-call-btn"><i class="fas fa-phone-alt"></i> Appeler</a>
+                </div>
+                <div class="contact-item mtn">
+                    <i class="fas fa-phone"></i>
+                    <span>MTN : <strong>+237 681 300 360</strong></span>
+                    <a href="tel:+237681300360" class="contact-call-btn"><i class="fas fa-phone-alt"></i> Appeler</a>
+                </div>
+            </div>
+
+            <!-- COMPTEUR DE VISITES -->
+            <div class="visits-counter" data-aos="fade-up" data-aos-delay="400">
+                <i class="fas fa-eye"></i>
+                <span id="visitCount">0</span>
+                <span class="visits-label">Visiteurs</span>
+            </div>
+
+            <!-- RÉSEAUX SOCIAUX -->
+            <div class="social-grid" data-aos="fade-up" data-aos-delay="500">
+                <a href="https://www.facebook.com/share/1D3CRHX6zW/?mibextid=wwXIfr" target="_blank" class="social-btn facebook">
+                    <i class="fab fa-facebook-f"></i>
+                    <span>Facebook</span>
+                </a>
+                <a href="https://www.instagram.com/invites/contact/?igsh=o6k3g7jvjljx&utm_content=6qfddht" target="_blank" class="social-btn instagram">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                </a>
+                <a href="https://www.tiktok.com/@king_severin?_r=1&_t=ZS-97hy96ANgX6" target="_blank" class="social-btn tiktok">
+                    <i class="fab fa-tiktok"></i>
+                    <span>TikTok</span>
+                </a>
+                <a href="https://www.linkedin.com/in/jiejip-ngampie-s%C3%A9v%C3%A9rin-magloire-995bb5324?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" class="social-btn linkedin">
+                    <i class="fab fa-linkedin-in"></i>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="https://wa.me/237698303600" target="_blank" class="social-btn whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="https://t.me/kingseverin" target="_blank" class="social-btn telegram">
+                    <i class="fab fa-telegram-plane"></i>
+                    <span>Telegram</span>
+                </a>
+                <a href="https://youtube.com/@kingseverin" target="_blank" class="social-btn youtube">
+                    <i class="fab fa-youtube"></i>
+                    <span>YouTube</span>
+                </a>
+                <a href="#" class="social-btn twitter" data-link="#">
+                    <i class="fab fa-x-twitter"></i>
+                    <span>X</span>
+                </a>
+            </div>
+
+            <!-- BOUTONS D'ACTION -->
+            <div class="action-buttons" data-aos="fade-up" data-aos-delay="600">
+                <button class="contact-btn" id="contactBtn">
+                    <i class="fas fa-address-card"></i>
+                    Enregistrer le contact
+                </button>
+                <button class="portfolio-btn" id="portfolioBtn">
+                    <i class="fas fa-briefcase"></i>
+                    Voir mon portfolio
+                </button>
+            </div>
+
+            <!-- QR CODE -->
+            <div class="qr-section" data-aos="fade-up" data-aos-delay="700">
+                <div class="qr-wrapper">
+                    <div class="qr-label">SCANNEZ-MOI</div>
+                    <img src="qr-code/qr-with-logo.png" alt="QR Code" class="qr-code">
+                    <p class="qr-text">Suivez-moi sur toutes mes plateformes</p>
+                    <p class="qr-subtext">🔗 kingseverin.page</p>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p class="footer-text">© 2026 KING Severin • Tous droits réservés</p>
+                <p class="footer-subtext">Made with ❤️ • Cameroon 🇨🇲</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 2 : ESPACE PUBLICITAIRE 1 ===== -->
+    <section class="section section-ad" data-aos="fade-up" data-aos-delay="100">
+        <div class="ad-container">
+            <div class="ad-badge">📢 PARTENARIAT</div>
+            <h2 class="ad-title">Découvrez mes créations</h2>
+            <div class="ad-grid">
+                <div class="ad-item" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="assets/ad1.jpeg" alt="Publicité 1" class="ad-image" onerror="this.src='https://via.placeholder.com/300x200/6C3CE1/ffffff?text=Photo+1'">
+                    <div class="ad-overlay">
+                        <span>📸 Shooting Photo</span>
+                    </div>
+                </div>
+                <div class="ad-item" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="assets/ad2.jpeg" alt="Publicité 2" class="ad-image" onerror="this.src='https://via.placeholder.com/300x200/E9405F/ffffff?text=Video+2'">
+                    <div class="ad-overlay">
+                        <span>🎬 Réalisation Vidéo</span>
+                    </div>
+                </div>
+                <div class="ad-item" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="assets/ad3.jpeg" alt="Publicité 3" class="ad-image" onerror="this.src='https://via.placeholder.com/300x200/FFD93D/1a1a2e?text=Contenu+3'">
+                    <div class="ad-overlay">
+                        <span>📱 Création de Contenu</span>
+                    </div>
+                </div>
+            </div>
+            <p class="ad-text">📞 Contactez-moi pour vos projets</p>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 3 : PORTFOLIO ===== -->
+    <section class="section section-portfolio" data-aos="fade-up">
+        <div class="portfolio-container">
+            <h2 class="section-title-large">📂 Mes Réalisations</h2>
+            <p class="section-subtitle">Découvrez quelques-uns de mes projets</p>
+            
+            <div class="portfolio-grid-large">
+                <div class="portfolio-card" data-aos="flip-left" data-aos-delay="100">
+                    <i class="fas fa-camera-retro"></i>
+                    <h3>Photographie</h3>
+                    <p>Portraits, événements, produits</p>
+                    <span class="portfolio-count">50+ projets</span>
+                </div>
+                <div class="portfolio-card" data-aos="flip-left" data-aos-delay="200">
+                    <i class="fas fa-video"></i>
+                    <h3>Vidéo</h3>
+                    <p>Clips, documentaires, pubs</p>
+                    <span class="portfolio-count">30+ projets</span>
+                </div>
+                <div class="portfolio-card" data-aos="flip-left" data-aos-delay="300">
+                    <i class="fas fa-pen-fancy"></i>
+                    <h3>Contenu</h3>
+                    <p>Rédaction, stratégie, SEO</p>
+                    <span class="portfolio-count">100+ projets</span>
+                </div>
+                <div class="portfolio-card" data-aos="flip-left" data-aos-delay="400">
+                    <i class="fas fa-bullhorn"></i>
+                    <h3>Communication</h3>
+                    <p>Branding, campagnes, médias</p>
+                    <span class="portfolio-count">40+ projets</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 4 : ESPACE PUBLICITAIRE 2 ===== -->
+    <section class="section section-ad-2" data-aos="fade-up">
+        <div class="ad-container-2">
+            <div class="ad-banner">
+                <div class="ad-banner-content">
+                    <span class="ad-emoji">🚀</span>
+                    <h2>Vous voulez collaborer ?</h2>
+                    <p>Je suis disponible pour vos projets créatifs</p>
+                    <button class="ad-btn" onclick="window.open('https://wa.me/237698303600', '_blank')">
+                        <i class="fab fa-whatsapp"></i> Me contacter
+                    </button>
+                </div>
+                <img src="assets/ad-banner.jpeg" alt="Bannière publicitaire" class="ad-banner-image" onerror="this.style.display='none'">
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 5 : TÉMOIGNAGES ===== -->
+    <section class="section section-testimonials" data-aos="fade-up">
+        <div class="testimonials-container">
+            <h2 class="section-title-large">💬 Ils parlent de moi</h2>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-right" data-aos-delay="100">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Un professionnel exceptionnel ! Son travail est d'une qualité rare."</p>
+                    <div class="testimonial-author">
+                        <span class="author-name">Marie D.</span>
+                        <span class="author-title">Cliente satisfaite</span>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"KING Severin a su capturer l'essence de mon projet. Je recommande !"</p>
+                    <div class="testimonial-author">
+                        <span class="author-name">Jean-Paul B.</span>
+                        <span class="author-title">Entrepreneur</span>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-left" data-aos-delay="300">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Créatif, à l'écoute et professionnel. Un vrai talent !"</p>
+                    <div class="testimonial-author">
+                        <span class="author-name">Sarah K.</span>
+                        <span class="author-title">Influenceuse</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER FINAL ===== -->
+    <footer class="main-footer">
+        <p>© 2026 KING Severin • Tous droits réservés</p>
+        <div class="footer-socials">
+            <a href="https://www.facebook.com/share/1D3CRHX6zW/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com/invites/contact/?igsh=o6k3g7jvjljx&utm_content=6qfddht" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@king_severin?_r=1&_t=ZS-97hy96ANgX6" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <a href="https://www.linkedin.com/in/jiejip-ngampie-s%C3%A9v%C3%A9rin-magloire-995bb5324" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://wa.me/237698303600" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p class="footer-credit">Made with ❤️ • Cameroon 🇨🇲</p>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
